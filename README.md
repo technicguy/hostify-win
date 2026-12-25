@@ -7,12 +7,15 @@
 
 ![HOSTIFY HospitalityOS](hostify.png)
 
+![HOSTIFY Windows Desktop Home](hostify_win_home.jpg)
+
 > **HOSTIFY HospitalityOS Offline Hub** is the comprehensive enterprise desktop operations center for hotels, resorts, multi-outlet restaurants, and banquet venues. It functions as an **autonomous edge server & POS terminal** that guarantees non-stop front-desk, dining, kitchen, and billing operations — **even during complete internet and cloud outages**.
 
 ---
 
 ## 🎬 Watch Video Demo & Subscribe
 
+[![Watch HOSTIFY Demo on YouTube](https://img.youtube.com/vi/Hs-YGuzwIxg/hqdefault.jpg)](https://youtu.be/Hs-YGuzwIxg?sub_confirmation=1)
 [![Watch HOSTIFY Demo on YouTube](hostify_win_home.jpg)](https://youtu.be/Hs-YGuzwIxg?sub_confirmation=1)
 
 - **YouTube Video**: [https://youtu.be/Hs-YGuzwIxg?sub_confirmation=1](https://youtu.be/Hs-YGuzwIxg?sub_confirmation=1)
@@ -64,6 +67,15 @@
 | Installer File | Version | Architecture | SHA256 Checksum | Direct Download |
 | :--- | :---: | :---: | :--- | :--- |
 | **`WindowsApp-Setup-1.5.4.exe`** | `v1.5.4` | `x64` (64-bit) | `7F90BDBE19113439BA852BEABF96E06AAE22C8973EF96CD9DDB4913904C068B5` | [⬇️ Download Installer (21.1 MB)](releases/WindowsApp-Setup-1.5.4.exe) |
+
+---
+
+## 📜 Version History
+
+| Version | Release Date | Key Highlights | Installer | SHA256 Checksum |
+| :---: | :---: | :--- | :--- | :--- |
+| **`v1.5.4`** | `2026-12-25` | Single clean title bar (`TitleBarStyle.hidden`), Guest QR Digital Menu overhaul, Offline Payment QR sync, Wallet/Deposit system, 2-way sync dirty-row guard, Guests Directory v2, All Orders sorting, Windows Firewall Manager, and API resilience/route parity | [⬇️ `WindowsApp-Setup-1.5.4.exe` (21.1 MB)](releases/WindowsApp-Setup-1.5.4.exe) | `7F90BDBE19113439BA852BEABF96E06AAE22C8973EF96CD9DDB4913904C068B5` |
+| **`v1.5.3`** | `2026-11-06` | Previous stable release with full 26-module Offline Hub, in-app Documentation & User Guide sync, and mandatory web dependency licensing rules | [⬇️ `WindowsApp-Setup-1.5.3.exe` (21.0 MB)](releases/WindowsApp-Setup-1.5.3.exe) | `19FE9F26C036F6A6F416134B15ACCB1A1E081643596577D488B921463F790DE8` |
 
 ---
 
