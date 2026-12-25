@@ -1,4 +1,4 @@
-﻿# HospitalityOS (HOSTIFY) — Windows Desktop App (Offline Hub)
+# HospitalityOS (HOSTIFY) — Windows Desktop App (Offline Hub)
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-blue.svg)](#system-requirements)
 [![Release](https://img.shields.io/badge/Release-v1.5.4-emerald.svg)](releases/WindowsApp-Setup-1.5.4.exe)
@@ -11,12 +11,9 @@
 
 ---
 
-
----
-
 ## 🎬 Watch Video Demo & Subscribe
 
-[![Watch HOSTIFY Demo on YouTube](https://img.youtube.com/vi/Hs-YGuzwIxg/hqdefault.jpg)](https://youtu.be/Hs-YGuzwIxg?sub_confirmation=1)
+[![Watch HOSTIFY Demo on YouTube](hostify_win_home.jpg)](https://youtu.be/Hs-YGuzwIxg?sub_confirmation=1)
 
 - **YouTube Video**: [https://youtu.be/Hs-YGuzwIxg?sub_confirmation=1](https://youtu.be/Hs-YGuzwIxg?sub_confirmation=1)
 
@@ -26,26 +23,27 @@
 
 ### Guest QR Digital Menu Overhaul
 - **Compact Bill Summary**: Shows **Now + Last Due = Subtotal** with tap-to-expand **Now Order Details**, **Last Due Details**, and collapsible **Order History**.
-- **Exact Desktop–Mobile Totals**: Queries strictly by 	able_id and returns paid_amount so Digital Menu totals always match Desktop Hub to the exact paisa.
+- **Exact Desktop–Mobile Totals**: Queries strictly by `table_id` and returns `paid_amount` so Digital Menu totals always match Desktop Hub to the exact paisa.
 - **Single Deduplicated Payment Modal**: Framed (~88% screen height) **Thank You (Paid)** / **Partial Payment Due** breakdown shown once with sound chime.
 - **Table Not Occupied Notice**: Displays *"Please make an order to occupy your table"* on Menu and Tables tabs and hides automatically upon ordering.
-- **Order Confirmed Modal & Multi-Order Fix**: Replaced native lert() with a padded confirmation modal and moved submit button reset into inally{} so 2nd/3rd orders never hang.
-- **Read-Only Your Table Status**: Matches Desktop Hub floor cards, mirrors **Display** visibility filters (Tables / Rooms / status), and auto-refreshes every 10s.
-- **Offline Pay Using QR Modal**: Displays enabled payment methods with locally cached QR images (/payment-qr/...) and 1-tap **Copy Account Number**.
+- **Order Confirmed Modal & Multi-Order Fix**: Replaced native `alert()` with a padded confirmation modal and moved submit button reset into `finally{}` so 2nd/3rd orders never hang.
+- **Read-Only `Your Table Status`**: Matches Desktop Hub floor cards, mirrors **Display** visibility filters (`Tables` / `Rooms` / status), and auto-refreshes every 10s.
+- **Offline `Pay Using` QR Modal**: Displays enabled payment methods with locally cached QR images (`/payment-qr/...`) and 1-tap **Copy Account Number**.
 
 ### Desktop Hub, Payment Methods, Wallet & 2-Way Sync
-- **Payment Methods & Offline QR Sync**: Pulls safe public fields from Web Admin (secret_key excluded), downloads all QR images locally for zero-internet LAN use, and adds **Settings → Payment Methods & Offline QR Codes** toggles & previews.
-- **Wallet / Deposit System**: Record Payment modal shows **Available Deposit**, **Use deposit for this payment** toggle, live **Deposit Applied / Remaining Deposit After** preview, and updates plugin_guests.deposit_balance with 2-way sync.
-- **Full Settlement Pipeline**: settleOrder() persists paid_amount, payment_note, and discount_amount, distributes multi-order cash accurately, auto-upserts plugin_invoices (INV-POS-*), records plugin_payments, and marks freed tables for sync (last_sync_online = NULL).
-- **2-Way Sync Dirty-Row Guard**: OfflineSyncEngine._upsertRow() skips overwriting locally modified unsynced rows during PULL so confirmed local Paid/Available states always push to the live website.
-- **All Orders & Receipts Sorting**: Default Order ID DESC sorting, clickable ASC/DESC columns, live ordersProvider auto-refresh, and case-insensitive payment badges.
-- **Guests Directory v2**: Loads all plugin_guests (not just hotel bookings) with KPI strip (**Guests**, **In-House**, **Total Due**, **Total Wallet**), filter chips (**All / Has Due / Has Wallet / In-House**), search by name/phone/email/#ID, and **Due & Wallet** badges.
-- **Windows Firewall Manager**: Startup prompt + Settings card that detects and removes conflicting inbound windows_app Block rules and adds **Private & Public** Allow rules for :8090, :8443, and the executable.
-- **Resilience & Route Parity**: Added ApiHttpClient (429 Retry-After, Idempotency-Key, X-Request-Id, GET dedupe), **Test Live Connection** button, and offline endpoints (/api/hospitality/orders/sync-version, /api/hospitality/blocked-dates, /api/inventory/item, /api/inventory/check-availability).
+- **Payment Methods & Offline QR Sync**: Pulls safe public fields from Web Admin (`secret_key` excluded), downloads all QR images locally for zero-internet LAN use, and adds **Settings → Payment Methods & Offline QR Codes** toggles & previews.
+- **Wallet / Deposit System**: Record Payment modal shows **Available Deposit**, **Use deposit for this payment** toggle, live **Deposit Applied / Remaining Deposit After** preview, and updates `plugin_guests.deposit_balance` with 2-way sync.
+- **Full Settlement Pipeline**: `settleOrder()` persists `paid_amount`, `payment_note`, and `discount_amount`, distributes multi-order cash accurately, auto-upserts `plugin_invoices` (`INV-POS-*`), records `plugin_payments`, and marks freed tables for sync (`last_sync_online = NULL`).
+- **2-Way Sync Dirty-Row Guard**: `OfflineSyncEngine._upsertRow()` skips overwriting locally modified unsynced rows during `PULL` so confirmed local `Paid`/`Available` states always push to the live website.
+- **All Orders & Receipts Sorting**: Default `Order ID` DESC sorting, clickable ASC/DESC columns, live `ordersProvider` auto-refresh, and case-insensitive payment badges.
+- **Guests Directory v2**: Loads all `plugin_guests` (not just hotel bookings) with KPI strip (**Guests**, **In-House**, **Total Due**, **Total Wallet**), filter chips (**All / Has Due / Has Wallet / In-House**), search by name/phone/email/`#ID`, and **Due & Wallet** badges.
+- **Single Clean Title Bar**: Hidden the duplicate native Windows title bar (`TitleBarStyle.hidden`) so only the custom `HOSTIFY` window header renders.
+- **Windows Firewall Manager**: Startup prompt + Settings card that detects and removes conflicting inbound `windows_app` Block rules and adds **Private & Public** Allow rules for `:8090`, `:8443`, and the executable.
+- **Resilience & Route Parity**: Added `ApiHttpClient` (`429 Retry-After`, `Idempotency-Key`, `X-Request-Id`, GET dedupe), **Test Live Connection** button, and offline endpoints (`/api/hospitality/orders/sync-version`, `/api/hospitality/blocked-dates`, `/api/inventory/item`, `/api/inventory/check-availability`).
 
 > Compatible with **CMS Core v10.10.0**, **Hospitality System v6.2.3**, and **Inventory Core v7.2.0**.
----
 
+---
 ## ⚠️ MANDATORY DEPENDENCY & PREREQUISITE NOTICE
 
 > [!CAUTION]
@@ -65,7 +63,7 @@
 
 | Installer File | Version | Architecture | SHA256 Checksum | Direct Download |
 | :--- | :---: | :---: | :--- | :--- |
-| **`WindowsApp-Setup-1.5.4.exe`** | `v1.5.4` | `x64` (64-bit) | `19FE9F26C036F6A6F416134B15ACCB1A1E081643596577D488B921463F790DE8` | [⬇️ Download Installer (21.0 MB)](releases/WindowsApp-Setup-1.5.4.exe) |
+| **`WindowsApp-Setup-1.5.4.exe`** | `v1.5.4` | `x64` (64-bit) | `7F90BDBE19113439BA852BEABF96E06AAE22C8973EF96CD9DDB4913904C068B5` | [⬇️ Download Installer (21.1 MB)](releases/WindowsApp-Setup-1.5.4.exe) |
 
 ---
 
