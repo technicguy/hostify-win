@@ -1,11 +1,9 @@
-# HospitalityOS (HOSTIFY) — Windows Desktop App (Offline Hub)
+# <img src="hostify_icon.jpg" alt="HOSTIFY" width="42" align="absmiddle" /> HospitalityOS (HOSTIFY) — Windows Desktop App (Offline Hub)
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011%20(x64)-blue.svg)](#system-requirements)
 [![Release](https://img.shields.io/badge/Release-v1.5.4-emerald.svg)](releases/WindowsApp-Setup-1.5.4.exe)
 [![Architecture](https://img.shields.io/badge/Engine-Flutter%203.41%20%7C%20Dart%203.11-cyan.svg)](#technical-architecture)
 [![License](https://img.shields.io/badge/License-Proprietary%20%2F%20Commercial-amber.svg)](#licensing--authorization)
-
-![HOSTIFY HospitalityOS](hostify.png)
 
 ![HOSTIFY Windows Desktop Home](hostify_win_home.jpg)
 
